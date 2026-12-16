@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ứng dụng KPI · OKR Đống Đa – giới thiệu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&display=swap">
+<style>
+html,body{margin:0;background:#dfe5f3;font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0f2f9e;color:#fff;font-size:15px}
+.bar b{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{font:inherit;font-weight:700;color:#0f2f9e;background:#fff;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:36px}
+.bar .cnt{min-width:52px;text-align:center}
+.hint{margin:10px 12px 0;font-size:14px;color:#5a6a86}
+.deck{padding:12px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.sl{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 4px 14px rgba(13,42,138,.18);background:#f2f5fc}
+.fr{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+section{width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+section a{color:inherit}
+body.show{overflow:hidden;height:100vh}
+body.show .deck{height:calc(100vh - 52px);padding:0;justify-content:center;gap:0;background:#0d1733}
+body.show .sl{display:none;border-radius:0;box-shadow:none}
+body.show .sl.on{display:block}
+body.show .hint{display:none}
+body:not(.show) .nav{display:none}
+/* Mẫu Nếp Work (không dùng logo) */
+:root{--cobalt-50:#e3ebfb;--cobalt-100:#d6e2ff;--cobalt-300:#6a8eec;--cobalt-400:#3a6aeb;--cobalt-600:#1e46b8;--cobalt-700:#1639a3;--cobalt-800:#0f2f9e;--cobalt-900:#0d2a8a;--paper:#f2f5fc;--white:#ffffff;--orange-500:#f26a2e;--orange-200:#ffbe9a;--ink:#0d1733;--slate:#5a6a86;
+--bg:var(--paper);--bg-raised:var(--cobalt-50);--fg:var(--ink);--fg-heading:var(--cobalt-800);--fg-muted:var(--slate);--accent:var(--orange-500);--eyebrow:var(--orange-500);
+--radius-sm:8px;--radius-lg:24px;--radius-pill:9999px;--shadow-card:0 6px 18px rgba(13,42,138,0.14);--gradient-cobalt:linear-gradient(135deg,#6a8eec 0%,#1e46b8 45%,#0d2a8a 100%)}
+section{padding:128px 128px 160px;background:var(--paper);color:var(--ink);font-family:'Be Vietnam Pro','Segoe UI',Arial,sans-serif;display:flex;flex-direction:column;position:relative}
+section.blue{background:var(--gradient-cobalt);color:var(--white)}
+.deco{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.eyebrow{font-size:26px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-500);margin:0 0 16px;width:1300px}
+section.blue .eyebrow{color:var(--orange-200)}
+h1{font-size:96px;line-height:1.12;font-weight:800;margin:0;color:var(--white);width:1300px}
+h2{font-size:64px;line-height:1.15;font-weight:700;margin:0 0 48px;color:var(--cobalt-800);width:1420px}
+section.blue h2{color:var(--white)}
+h3{font-size:36px;line-height:1.25;font-weight:700;margin:0 0 12px;color:var(--cobalt-800)}
+p{font-size:28px;line-height:1.5;margin:0;color:var(--ink)}
+section.blue p{color:var(--cobalt-100)}
+.lead{font-size:36px;line-height:1.4;margin-top:40px;width:1240px}
+.chip{align-self:flex-start;background:var(--orange-500);color:var(--white);font-size:24px;font-weight:700;padding:12px 28px;border-radius:var(--radius-pill);margin-bottom:40px}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;font-size:20px;color:var(--slate)}
+section.blue .foot{color:var(--cobalt-100)}
+.foot span{font-size:20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.card{background:var(--cobalt-50);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:40px}
+.badge{width:64px;height:64px;border-radius:var(--radius-sm);background:var(--cobalt-800);color:var(--white);font-size:36px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.card p{font-size:28px}
+.steps{display:flex;gap:16px;align-items:stretch}
+.step{flex:1;background:var(--cobalt-50);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:28px 24px}
+.step .k{font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+.step .t{font-size:30px;font-weight:700;color:var(--cobalt-800);line-height:1.25;margin-bottom:8px}
+.step .d{font-size:24px;line-height:1.4;color:var(--ink)}
+.step.hl{background:var(--cobalt-800)}
+.step.hl .t{color:var(--white)}
+.step.hl .d{color:var(--cobalt-100)}
+.step.hl .k{color:var(--orange-200)}
+.note{margin-top:40px;font-size:26px;color:var(--slate);width:1500px}
+.try{display:flex;gap:80px;align-items:center}
+.qrbox{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:0 6px 18px rgba(5,16,60,0.35)}
+.qr{width:380px;height:380px;object-fit:contain}
+.small{font-size:24px}
+.link{font-size:34px;font-weight:700;margin:12px 0 36px}
+section.blue .link a{color:var(--orange-200)}
+.how{font-size:28px;line-height:1.6;color:var(--white);margin:0;padding-left:40px}
+table{border-collapse:collapse;width:100%}
+th{font-size:22px;text-align:left;color:var(--cobalt-800);text-transform:uppercase;letter-spacing:.06em;padding:0 20px 14px;border-bottom:3px solid var(--cobalt-600)}
+td{font-size:26px;line-height:1.35;padding:14px 20px;border-bottom:1px solid rgba(15,47,158,0.18);color:var(--ink);vertical-align:top}
+td.role{font-weight:700;color:var(--cobalt-800);width:440px}
+td.acc{font-family:'Courier New',monospace;font-weight:700;color:var(--cobalt-800);width:300px}
+.pw{margin-top:24px;font-size:26px;color:var(--slate)}
+.pw b{color:var(--cobalt-800)}
+.list2{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+.box{background:var(--cobalt-50);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:32px 36px}
+.box p{font-size:26px}
+section.blue .box{background:rgba(15,47,158,0.55);box-shadow:none}
+section.blue .box h3{color:var(--white)}
+.ask{margin-top:40px;align-self:flex-start;background:var(--orange-500);color:var(--white);font-size:32px;font-weight:700;padding:24px 40px;border-radius:var(--radius-pill)}
+.formula{align-self:flex-start;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:24px 40px;font-size:40px;font-weight:800;color:var(--cobalt-800);margin:0 0 40px}
+.formula em{font-style:normal;color:var(--orange-500)}
+.big{font-size:72px;font-weight:800;color:var(--cobalt-800);line-height:1;margin-bottom:20px}
+td.pt{font-weight:700;color:var(--cobalt-800);white-space:nowrap}
+td.num{font-weight:700;color:var(--cobalt-800);text-align:right;white-space:nowrap;width:200px}
+tr.sum td{font-weight:800;color:var(--cobalt-800);background:var(--cobalt-50)}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+.box.dark{background:var(--cobalt-800)}
+.box.dark h3{color:var(--white)}
+.box.dark p{color:var(--cobalt-100)}
+.tight td{padding:11px 20px}.tiers{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.tier{display:flex;align-items:center;gap:32px;border-radius:var(--radius-sm);padding:12px 32px;box-sizing:border-box}
+.tier .r{width:370px;white-space:nowrap;flex:none;font-size:28px;font-weight:800}
+.tier .s{font-size:26px;font-weight:700;line-height:1.3}
+.tier .a{font-size:22px;line-height:1.35;margin-top:2px}
+.tier.t1{width:100%;background:var(--cobalt-900);color:var(--white)}
+.tier.t2{width:95%;background:var(--cobalt-700);color:var(--white)}
+.tier.t3{width:90%;background:var(--cobalt-600);color:var(--white)}
+.tier.t4{width:85%;background:var(--cobalt-400);color:var(--white)}
+.tier.t5{width:80%;background:var(--cobalt-100);color:var(--cobalt-800)}
+.tier.t6{width:75%;background:var(--white);color:var(--cobalt-800);box-shadow:var(--shadow-card)}
+.tier.t1 .a,.tier.t2 .a,.tier.t3 .a,.tier.t4 .a{color:var(--cobalt-100)}
+.tier.t5 .a,.tier.t6 .a{color:var(--slate)}
+</style></head><body>
+<div class="bar"><b>Ứng dụng KPI · OKR · Công an phường Đống Đa</b><button class="nav" id="prev" aria-label="Trang trước">‹</button><span class="nav cnt" id="cnt"></span><button class="nav" id="next" aria-label="Trang sau">›</button><button id="mode"></button></div>
+<p class="hint">Mẹo: xoay ngang điện thoại để chữ to hơn, hoặc bấm "Trình chiếu" để xem từng trang.</p>
+<div class="deck" id="deck">
+<div class="sl"><div class="fr"><section id="cover" class="blue" style="justify-content:center">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><polyline points="-60,-20 0,20 60,-20 120,20 180,-20 240,20 300,-20 360,20 420,-20 480,20 540,-20 600,20 660,-20 720,20 780,-20 840,20 900,-20 960,20 1020,-20 1080,20 1140,-20 1200,20 1260,-20 1320,20 1380,-20 1440,20 1500,-20 1560,20 1620,-20 1680,20 1740,-20 1800,20 1860,-20 1920,20 1980,-20 2040,20" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,90 0,130 60,90 120,130 180,90 240,130 300,90 360,130 420,90 480,130 540,90 600,130 660,90 720,130 780,90 840,130 900,90 960,130 1020,90 1080,130 1140,90 1200,130 1260,90 1320,130 1380,90 1440,130 1500,90 1560,130 1620,90 1680,130 1740,90 1800,130 1860,90 1920,130 1980,90 2040,130" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,200 0,240 60,200 120,240 180,200 240,240 300,200 360,240 420,200 480,240 540,200 600,240 660,200 720,240 780,200 840,240 900,200 960,240 1020,200 1080,240 1140,200 1200,240 1260,200 1320,240 1380,200 1440,240 1500,200 1560,240 1620,200 1680,240 1740,200 1800,240 1860,200 1920,240 1980,200 2040,240" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,310 0,350 60,310 120,350 180,310 240,350 300,310 360,350 420,310 480,350 540,310 600,350 660,310 720,350 780,310 840,350 900,310 960,350 1020,310 1080,350 1140,310 1200,350 1260,310 1320,350 1380,310 1440,350 1500,310 1560,350 1620,310 1680,350 1740,310 1800,350 1860,310 1920,350 1980,310 2040,350" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,420 0,460 60,420 120,460 180,420 240,460 300,420 360,460 420,420 480,460 540,420 600,460 660,420 720,460 780,420 840,460 900,420 960,460 1020,420 1080,460 1140,420 1200,460 1260,420 1320,460 1380,420 1440,460 1500,420 1560,460 1620,420 1680,460 1740,420 1800,460 1860,420 1920,460 1980,420 2040,460" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,530 0,570 60,530 120,570 180,530 240,570 300,530 360,570 420,530 480,570 540,530 600,570 660,530 720,570 780,530 840,570 900,530 960,570 1020,530 1080,570 1140,530 1200,570 1260,530 1320,570 1380,530 1440,570 1500,530 1560,570 1620,530 1680,570 1740,530 1800,570 1860,530 1920,570 1980,530 2040,570" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,640 0,680 60,640 120,680 180,640 240,680 300,640 360,680 420,640 480,680 540,640 600,680 660,640 720,680 780,640 840,680 900,640 960,680 1020,640 1080,680 1140,640 1200,680 1260,640 1320,680 1380,640 1440,680 1500,640 1560,680 1620,640 1680,680 1740,640 1800,680 1860,640 1920,680 1980,640 2040,680" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,750 0,790 60,750 120,790 180,750 240,790 300,750 360,790 420,750 480,790 540,750 600,790 660,750 720,790 780,750 840,790 900,750 960,790 1020,750 1080,790 1140,750 1200,790 1260,750 1320,790 1380,750 1440,790 1500,750 1560,790 1620,750 1680,790 1740,750 1800,790 1860,750 1920,790 1980,750 2040,790" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,860 0,900 60,860 120,900 180,860 240,900 300,860 360,900 420,860 480,900 540,860 600,900 660,860 720,900 780,860 840,900 900,860 960,900 1020,860 1080,900 1140,860 1200,900 1260,860 1320,900 1380,860 1440,900 1500,860 1560,900 1620,860 1680,900 1740,860 1800,900 1860,860 1920,900 1980,860 2040,900" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,970 0,1010 60,970 120,1010 180,970 240,1010 300,970 360,1010 420,970 480,1010 540,970 600,1010 660,970 720,1010 780,970 840,1010 900,970 960,1010 1020,970 1080,1010 1140,970 1200,1010 1260,970 1320,1010 1380,970 1440,1010 1500,970 1560,1010 1620,970 1680,1010 1740,970 1800,1010 1860,970 1920,1010 1980,970 2040,1010" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,1080 0,1120 60,1080 120,1120 180,1080 240,1120 300,1080 360,1120 420,1080 480,1120 540,1080 600,1120 660,1080 720,1120 780,1080 840,1120 900,1080 960,1120 1020,1080 1080,1120 1140,1080 1200,1120 1260,1080 1320,1120 1380,1080 1440,1120 1500,1080 1560,1120 1620,1080 1680,1120 1740,1080 1800,1120 1860,1080 1920,1120 1980,1080 2040,1120" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/><polygon points="0,1080 0,1052 24,1028 48,1052 72,1028 96,1052 120,1028 144,1052 168,1028 192,1052 216,1028 240,1052 264,1028 288,1052 312,1028 336,1052 360,1028 384,1052 408,1028 432,1052 456,1028 480,1052 504,1028 528,1052 552,1028 576,1052 600,1028 624,1052 648,1028 672,1052 696,1028 720,1052 744,1028 768,1052 792,1028 816,1052 840,1028 864,1052 888,1028 912,1052 936,1028 960,1052 984,1028 1008,1052 1032,1028 1056,1052 1080,1028 1104,1052 1128,1028 1152,1052 1176,1028 1200,1052 1224,1028 1248,1052 1272,1028 1296,1052 1320,1028 1344,1052 1368,1028 1392,1052 1416,1028 1440,1052 1464,1028 1488,1052 1512,1028 1536,1052 1560,1028 1584,1052 1608,1028 1632,1052 1656,1028 1680,1052 1704,1028 1728,1052 1752,1028 1776,1052 1800,1028 1824,1052 1848,1028 1872,1052 1896,1028 1920,1052 1920,1080" fill="#f26a2e"/></svg>
+<span class="chip">Bản demo · dữ liệu giả</span>
+<p class="eyebrow">Công an phường Đống Đa</p>
+<h1>Ứng dụng KPI · OKR theo dõi và chấm điểm hằng tháng</h1>
+<p class="lead">Cán bộ đăng ký, báo kết quả trên điện thoại. Các cấp duyệt có hạn. Hệ thống tự tính điểm và đề xuất xếp loại.</p>
+<div class="foot" style="bottom:96px"><span>Báo cáo chỉ huy · tháng 12/2026</span><span></span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="giaiquyet">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Ứng dụng làm được gì</p>
+<h2>Ba việc thay cho sổ sách và file Excel rời</h2>
+<div class="cards">
+<div class="card"><div class="badge">1</div><h3>Cán bộ tự làm trên điện thoại</h3><p>Chọn KPI từ thư viện của phường, báo kết quả, tự chấm phẩm chất. Trang đầu chỉ ra việc cần làm và còn mấy ngày.</p></div>
+<div class="card"><div class="badge">2</div><h3>Duyệt nhiều cấp, có hạn</h3><p>Tổ phó, tổ trưởng, trợ lý, Trưởng Công an phường lần lượt xác nhận. Quá hạn thì khóa, muốn làm tiếp phải đề nghị mở.</p></div>
+<div class="card"><div class="badge">3</div><h3>Tự tính điểm, xếp loại</h3><p>Điểm KPI, OKR, phẩm chất tính sẵn. Lãnh đạo tổ tính theo kết quả của tổ. Xuất Excel nội bộ khi cần.</p></div>
+</div>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>2</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="quytrinh">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Quy trình mỗi tháng</p>
+<h2>Đăng ký, báo kết quả, bốn cấp xác nhận, chốt tháng</h2>
+<div class="steps">
+<div class="step"><div class="k">Cán bộ</div><div class="t">Đăng ký và báo kết quả</div><div class="d">Hạn ngày 10 hằng tháng, chỉ huy chọn được</div></div>
+<div class="step"><div class="k">+1 ngày</div><div class="t">Tổ phó</div><div class="d">Chọn mức hoàn thành, hệ số</div></div>
+<div class="step"><div class="k">+2 ngày</div><div class="t">Tổ trưởng</div><div class="d">Đồng ý hoặc trả lại có lý do</div></div>
+<div class="step"><div class="k">+3 ngày</div><div class="t">Trợ lý</div><div class="d">Rà soát, đánh dấu việc bất thường</div></div>
+<div class="step hl"><div class="k">+4 ngày</div><div class="t">Trưởng Công an phường</div><div class="d">Xác nhận cuối, chốt tháng</div></div>
+</div>
+<p class="note">Tổ trưởng do Phó trưởng phụ trách duyệt. Bị trả lại thì việc về thẳng cán bộ sửa. Quá hạn: cán bộ bấm "Đề nghị mở hạn", trợ lý hoặc Trưởng Công an phường mở trong 48 giờ.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>3</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="pheduyet">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Phê duyệt</p>
+<h2>Cấp gần nhất chấm, cấp trên đồng ý hoặc trả lại</h2>
+<table class="tight">
+<tr><th>Việc của</th><th>Cấp gần nhất chấm</th><th>Các cấp phê tiếp</th></tr>
+<tr><td class="role">Cán bộ trong nhóm</td><td>Tổ phó phụ trách nhóm</td><td>Tổ trưởng, Trợ lý, Trưởng Công an phường</td></tr>
+<tr><td class="role">Cán bộ tổ không chia nhóm</td><td>Tổ trưởng</td><td>Trợ lý, Trưởng Công an phường</td></tr>
+<tr><td class="role">Tổ phó</td><td>Tổ trưởng</td><td>Trợ lý, Trưởng Công an phường</td></tr>
+<tr><td class="role">Tổ trưởng</td><td>Phó trưởng phụ trách tổ</td><td>Trợ lý, Trưởng Công an phường</td></tr>
+</table>
+<div class="cards" style="margin-top:32px">
+<div class="box"><h3>Duyệt hai lần</h3><p>Đăng ký việc: chỉ cấp gần nhất duyệt. Báo kết quả: đi đủ các cấp.</p></div>
+<div class="box"><h3>Trả lại phải có lý do</h3><p>Có sẵn lý do mẫu để chọn. Việc về thẳng cán bộ sửa, rồi đi lại từ cấp gần nhất.</p></div>
+<div class="box"><h3>Duyệt nhanh</h3><p>Tích nhiều việc, đồng ý một lần. Việc bất thường có dấu "!" để xem kỹ trước.</p></div>
+</div>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>4</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="baocao">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Báo cáo</p>
+<h2>Cán bộ bấm báo từng việc, báo cáo tháng tự lập</h2>
+<div class="cards">
+<div class="card"><div class="badge">1</div><h3>Báo kết quả từng việc</h3><p>Bấm một trong bốn nút: Đạt chỉ tiêu, Vượt chỉ tiêu, Không đảm bảo tiến độ, Không hoàn thành. Làm xong việc nào báo ngay việc đó, hạn chót ngày 10.</p></div>
+<div class="card"><div class="badge">2</div><h3>Báo cáo tháng</h3><p>Ứng dụng tự lập theo biểu mẫu sau khi chốt ngày 14, chỉ lấy KPI lớn và điểm. Cán bộ chỉ viết phần tự nhận xét.</p></div>
+<div class="card"><div class="badge">3</div><h3>Báo cáo nội bộ</h3><p>Trang Phân tích xem ngay, chiếu được khi họp. Xuất Excel 7 trang ghi "Lưu hành nội bộ". Trợ lý có tin nhắn nhắc việc soạn sẵn theo tổ để dán Zalo.</p></div>
+</div>
+<p class="note">Kết quả cụ thể và sản phẩm đầu ra không nhập vào ứng dụng, cán bộ điền tay trên bản Word tải về.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>5</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="diemmo" class="blue" style="justify-content:center">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><polyline points="-60,-20 0,20 60,-20 120,20 180,-20 240,20 300,-20 360,20 420,-20 480,20 540,-20 600,20 660,-20 720,20 780,-20 840,20 900,-20 960,20 1020,-20 1080,20 1140,-20 1200,20 1260,-20 1320,20 1380,-20 1440,20 1500,-20 1560,20 1620,-20 1680,20 1740,-20 1800,20 1860,-20 1920,20 1980,-20 2040,20" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,90 0,130 60,90 120,130 180,90 240,130 300,90 360,130 420,90 480,130 540,90 600,130 660,90 720,130 780,90 840,130 900,90 960,130 1020,90 1080,130 1140,90 1200,130 1260,90 1320,130 1380,90 1440,130 1500,90 1560,130 1620,90 1680,130 1740,90 1800,130 1860,90 1920,130 1980,90 2040,130" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,200 0,240 60,200 120,240 180,200 240,240 300,200 360,240 420,200 480,240 540,200 600,240 660,200 720,240 780,200 840,240 900,200 960,240 1020,200 1080,240 1140,200 1200,240 1260,200 1320,240 1380,200 1440,240 1500,200 1560,240 1620,200 1680,240 1740,200 1800,240 1860,200 1920,240 1980,200 2040,240" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,310 0,350 60,310 120,350 180,310 240,350 300,310 360,350 420,310 480,350 540,310 600,350 660,310 720,350 780,310 840,350 900,310 960,350 1020,310 1080,350 1140,310 1200,350 1260,310 1320,350 1380,310 1440,350 1500,310 1560,350 1620,310 1680,350 1740,310 1800,350 1860,310 1920,350 1980,310 2040,350" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,420 0,460 60,420 120,460 180,420 240,460 300,420 360,460 420,420 480,460 540,420 600,460 660,420 720,460 780,420 840,460 900,420 960,460 1020,420 1080,460 1140,420 1200,460 1260,420 1320,460 1380,420 1440,460 1500,420 1560,460 1620,420 1680,460 1740,420 1800,460 1860,420 1920,460 1980,420 2040,460" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,530 0,570 60,530 120,570 180,530 240,570 300,530 360,570 420,530 480,570 540,530 600,570 660,530 720,570 780,530 840,570 900,530 960,570 1020,530 1080,570 1140,530 1200,570 1260,530 1320,570 1380,530 1440,570 1500,530 1560,570 1620,530 1680,570 1740,530 1800,570 1860,530 1920,570 1980,530 2040,570" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,640 0,680 60,640 120,680 180,640 240,680 300,640 360,680 420,640 480,680 540,640 600,680 660,640 720,680 780,640 840,680 900,640 960,680 1020,640 1080,680 1140,640 1200,680 1260,640 1320,680 1380,640 1440,680 1500,640 1560,680 1620,640 1680,680 1740,640 1800,680 1860,640 1920,680 1980,640 2040,680" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,750 0,790 60,750 120,790 180,750 240,790 300,750 360,790 420,750 480,790 540,750 600,790 660,750 720,790 780,750 840,790 900,750 960,790 1020,750 1080,790 1140,750 1200,790 1260,750 1320,790 1380,750 1440,790 1500,750 1560,790 1620,750 1680,790 1740,750 1800,790 1860,750 1920,790 1980,750 2040,790" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,860 0,900 60,860 120,900 180,860 240,900 300,860 360,900 420,860 480,900 540,860 600,900 660,860 720,900 780,860 840,900 900,860 960,900 1020,860 1080,900 1140,860 1200,900 1260,860 1320,900 1380,860 1440,900 1500,860 1560,900 1620,860 1680,900 1740,860 1800,900 1860,860 1920,900 1980,860 2040,900" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,970 0,1010 60,970 120,1010 180,970 240,1010 300,970 360,1010 420,970 480,1010 540,970 600,1010 660,970 720,1010 780,970 840,1010 900,970 960,1010 1020,970 1080,1010 1140,970 1200,1010 1260,970 1320,1010 1380,970 1440,1010 1500,970 1560,1010 1620,970 1680,1010 1740,970 1800,1010 1860,970 1920,1010 1980,970 2040,1010" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,1080 0,1120 60,1080 120,1120 180,1080 240,1120 300,1080 360,1120 420,1080 480,1120 540,1080 600,1120 660,1080 720,1120 780,1080 840,1120 900,1080 960,1120 1020,1080 1080,1120 1140,1080 1200,1120 1260,1080 1320,1120 1380,1080 1440,1120 1500,1080 1560,1120 1620,1080 1680,1120 1740,1080 1800,1120 1860,1080 1920,1120 1980,1080 2040,1120" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Phần cập nhật</p>
+<h1>Phương pháp tính điểm mới</h1>
+<p class="lead">Bốn thay đổi chính: KPI chia thành KPI lớn, KPI nhỏ. Phẩm chất chấm thật hằng tháng. Lãnh đạo tổ tính theo 70% việc mình, 30% kết quả cán bộ. Người phụ trách chuyên đề tính cả kết quả người tham gia.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>6</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="diemtong">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Cách tính điểm</p>
+<h2>Điểm tháng gồm ba phần cộng lại</h2>
+<div class="formula">Tổng điểm = Phẩm chất <em>+</em> KPI <em>+</em> OKR</div>
+<div class="cards">
+<div class="card"><div class="big">30</div><h3>Phẩm chất</h3><p>15 tiêu chí, mỗi tiêu chí đạt được 2 điểm. Không còn mặc định đủ 30.</p></div>
+<div class="card"><div class="big">40</div><h3>KPI</h3><p>Làm đạt hết các KPI đã đăng ký thì được đủ 40. Chậm, không hoàn thành thì bị trừ.</p></div>
+<div class="card"><div class="big">+</div><h3>OKR</h3><p>Việc vượt trội, được cộng thêm theo hệ số. Không có OKR thì không bị trừ.</p></div>
+</div>
+<p class="note">Xếp loại xét theo điểm KPI + OKR, mốc 40 và 60.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>7</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="diemkpi">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Điểm của mỗi KPI</p>
+<h2>40 điểm chia đều cho các KPI lớn</h2>
+<div class="formula">Điểm 1 KPI lớn = 40 <em>÷</em> số KPI lớn trong tháng</div>
+<div class="list2">
+<div class="box"><h3>KPI lớn có KPI nhỏ</h3><p>Điểm KPI lớn chia đều cho các KPI nhỏ cán bộ tích chọn. Mỗi KPI nhỏ là một việc riêng: chỉ tiêu riêng, báo kết quả riêng, duyệt riêng.</p></div>
+<div class="box dark"><h3>Ví dụ</h3><p>Đăng ký 8 KPI lớn: mỗi KPI lớn được 40 ÷ 8 = 5 điểm. KPI lớn số 1 tích 2 KPI nhỏ: mỗi KPI nhỏ 2,5 điểm.</p></div>
+</div>
+<p class="note">Tích thêm KPI nhỏ không làm giảm điểm các KPI lớn khác. KPI tự gõ, không có trong thư viện, tính là 1 KPI lớn. KPI phát sinh không tính vào số chia.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>8</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="diemketqua">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Cộng, trừ theo kết quả</p>
+<h2>Kết quả từng việc quyết định điểm</h2>
+<table class="tight">
+<tr><th>Loại việc</th><th>Kết quả</th><th>Điểm</th><th style="text-align:right">Ví dụ, 1 KPI = 5</th></tr>
+<tr><td class="pt">KPI</td><td>Đạt chỉ tiêu</td><td>Giữ nguyên</td><td class="num">0</td></tr>
+<tr><td class="pt">KPI</td><td>Vượt chỉ tiêu</td><td>Ghi nhận, không cộng thêm</td><td class="num">0</td></tr>
+<tr><td class="pt">KPI</td><td>Chậm tiến độ</td><td>Trừ 1/3 điểm 1 KPI</td><td class="num">−1,67</td></tr>
+<tr><td class="pt">KPI</td><td>Không hoàn thành, hoặc quá hạn không báo</td><td>Trừ 2 lần điểm 1 KPI</td><td class="num">−10</td></tr>
+<tr><td class="pt">KPI phát sinh</td><td>Hoàn thành</td><td>Cộng 1 lần điểm 1 KPI</td><td class="num">+5</td></tr>
+<tr><td class="pt">OKR</td><td>Hoàn thành</td><td>Cộng hệ số 1,5 đến 5 lần điểm 1 KPI</td><td class="num">+7,5 đến +25</td></tr>
+<tr><td class="pt">OKR</td><td>Không hoàn thành</td><td>Không trừ</td><td class="num">0</td></tr>
+</table>
+<p class="note">Với KPI nhỏ, cộng trừ theo điểm của KPI nhỏ đó. Hệ số OKR do cấp duyệt gần nhất chọn. Điểm KPI thấp nhất là 0.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>9</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="diemvidu">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Ví dụ tính điểm</p>
+<h2>Cán bộ A trong một tháng</h2>
+<div class="two">
+<table class="tight">
+<tr><td>Đăng ký 8 KPI lớn, mỗi KPI 5 điểm</td><td class="num">40</td></tr>
+<tr><td>7 KPI đạt, 1 KPI chậm tiến độ</td><td class="num">−1,67</td></tr>
+<tr><td>1 KPI phát sinh hoàn thành</td><td class="num">+5</td></tr>
+<tr class="sum"><td>Điểm KPI</td><td class="num">43,33</td></tr>
+<tr><td>1 OKR hoàn thành, hệ số 2</td><td class="num">+10</td></tr>
+<tr class="sum"><td>KPI + OKR</td><td class="num">53,33</td></tr>
+<tr><td>Phẩm chất: đạt cả 15 tiêu chí</td><td class="num">+30</td></tr>
+<tr class="sum"><td>Tổng điểm</td><td class="num">83,33</td></tr>
+</table>
+<div class="box dark"><h3>Đề xuất xếp loại</h3><p>KPI + OKR = 53,33, nằm trong khoảng 40 đến 59: Hoàn thành tốt.</p><p style="margin-top:20px">Nếu thêm một OKR hệ số 2 nữa, KPI + OKR lên 63,33 và có OKR hoàn thành: đủ điều kiện xét Hoàn thành xuất sắc.</p></div>
+</div>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>10</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="diemphamchat">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Điểm phẩm chất</p>
+<h2>Chấm thật hằng tháng, tối đa 30 điểm</h2>
+<div class="cards">
+<div class="card"><div class="badge">1</div><h3>15 tiêu chí</h3><p>Chính trị, đạo đức, kỷ luật: 10 tiêu chí. Năng lực, thái độ: 4 tiêu chí. Tự phê bình: 1 tiêu chí.</p></div>
+<div class="card"><div class="badge">2</div><h3>Đạt 2, không đạt 0</h3><p>Mỗi tiêu chí chỉ có đạt hoặc không đạt. Chọn không đạt thì bắt buộc ghi lý do.</p></div>
+<div class="card"><div class="badge">3</div><h3>Ai chấm</h3><p>Cán bộ tự chấm, cấp gần nhất chấm lại, các cấp trên đồng ý. Trưởng Công an phường chấm Phó trưởng.</p></div>
+</div>
+<p class="note">Điểm phẩm chất là của riêng mỗi người, không đưa vào điểm của tổ trưởng, tổ phó.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>11</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="diemlanhdao">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Điểm lãnh đạo tổ</p>
+<h2>70% việc của mình, 30% kết quả cán bộ</h2>
+<table class="tight">
+<tr><th>Vị trí</th><th>Điểm KPI + OKR</th></tr>
+<tr><td class="role">Tổ phó</td><td>70% điểm của mình + 30% điểm TB cán bộ mình phụ trách</td></tr>
+<tr><td class="role">Tổ trưởng có nhóm</td><td>70% điểm của mình + 10% điểm TB cả tổ + 20% điểm TB nhóm mình</td></tr>
+<tr><td class="role">Tổ trưởng không có nhóm</td><td>70% điểm của mình + 30% điểm TB cả tổ</td></tr>
+<tr><td class="role">Phó trưởng</td><td>TB của các tổ mình phụ trách, mỗi tổ ngang nhau. Không có KPI riêng</td></tr>
+</table>
+<div class="formula" style="margin:32px 0 0;font-size:32px">Ví dụ tổ phó B: 0,7 × 62 <em>+</em> 0,3 × 55 = 59,9</div>
+<p class="note" style="margin-top:28px">TB không gồm chính mình, không gồm phẩm chất, không gồm người không đánh giá tháng đó. Mốc xếp loại 40, 60 xét theo điểm sau công thức này.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>12</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="diemchuyende">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">KPI chuyên đề</p>
+<h2>Người phụ trách chuyên đề tính cả kết quả người tham gia</h2>
+<div class="formula" style="font-size:34px">Mức hoàn thành = 70% phần tự làm <em>+</em> 30% tỷ lệ hoàn thành của người tham gia</div>
+<div class="list2">
+<div class="box"><h3>Ai là người tham gia</h3><p>Ai trong tháng có KPI hoặc OKR gắn chuyên đề thì hệ thống tự tính là người tham gia. Việc của chính người phụ trách không tính.</p></div>
+<div class="box dark"><h3>Ví dụ</h3><p>KPI chuyên đề 5 điểm, tự làm đạt, người tham gia hoàn thành 40 trên 50 việc (80%): 0,7 × 5 + 0,3 × 5 × 80% = 4,7 điểm.</p></div>
+</div>
+<p class="note">Tháng không có người tham gia thì tính 100% phần tự làm. Chuyên đề do trợ lý lập, mỗi chuyên đề có một người phụ trách.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>13</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="diemxeploai">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Xếp loại tháng</p>
+<h2>Hệ thống đề xuất, trợ lý rà, Trưởng Công an phường chốt</h2>
+<table class="tight">
+<tr><th>Điểm</th><th>Đề xuất</th></tr>
+<tr><td class="role">KPI dưới 40</td><td>Hoàn thành nhiệm vụ. Có OKR hoàn thành thì đề xuất Hoàn thành tốt</td></tr>
+<tr><td class="role">KPI + OKR từ 40 đến 59</td><td>Hoàn thành tốt</td></tr>
+<tr><td class="role">KPI + OKR từ 60</td><td>Hoàn thành xuất sắc nếu có ít nhất 1 OKR hoàn thành, chưa có OKR thì Hoàn thành tốt</td></tr>
+</table>
+<div class="list2" style="margin-top:36px">
+<div class="box"><h3>Giới hạn tỷ lệ, cả phường</h3><p>Xuất sắc không quá 25% số người từ Hoàn thành tốt trở lên. Hoàn thành tốt trở lên không quá 90% số người được đánh giá.</p></div>
+<div class="box"><h3>Mốc thời gian</h3><p>Trợ lý rà và kiểm tra tỷ lệ trước ngày 13. Trưởng Công an phường chốt ngày 14, chọn mức riêng cho Phó trưởng.</p></div>
+</div>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>14</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="thungay" class="blue">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><polyline points="-60,-20 0,20 60,-20 120,20 180,-20 240,20 300,-20 360,20 420,-20 480,20 540,-20 600,20 660,-20 720,20 780,-20 840,20 900,-20 960,20 1020,-20 1080,20 1140,-20 1200,20 1260,-20 1320,20 1380,-20 1440,20 1500,-20 1560,20 1620,-20 1680,20 1740,-20 1800,20 1860,-20 1920,20 1980,-20 2040,20" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,90 0,130 60,90 120,130 180,90 240,130 300,90 360,130 420,90 480,130 540,90 600,130 660,90 720,130 780,90 840,130 900,90 960,130 1020,90 1080,130 1140,90 1200,130 1260,90 1320,130 1380,90 1440,130 1500,90 1560,130 1620,90 1680,130 1740,90 1800,130 1860,90 1920,130 1980,90 2040,130" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,200 0,240 60,200 120,240 180,200 240,240 300,200 360,240 420,200 480,240 540,200 600,240 660,200 720,240 780,200 840,240 900,200 960,240 1020,200 1080,240 1140,200 1200,240 1260,200 1320,240 1380,200 1440,240 1500,200 1560,240 1620,200 1680,240 1740,200 1800,240 1860,200 1920,240 1980,200 2040,240" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,310 0,350 60,310 120,350 180,310 240,350 300,310 360,350 420,310 480,350 540,310 600,350 660,310 720,350 780,310 840,350 900,310 960,350 1020,310 1080,350 1140,310 1200,350 1260,310 1320,350 1380,310 1440,350 1500,310 1560,350 1620,310 1680,350 1740,310 1800,350 1860,310 1920,350 1980,310 2040,350" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,420 0,460 60,420 120,460 180,420 240,460 300,420 360,460 420,420 480,460 540,420 600,460 660,420 720,460 780,420 840,460 900,420 960,460 1020,420 1080,460 1140,420 1200,460 1260,420 1320,460 1380,420 1440,460 1500,420 1560,460 1620,420 1680,460 1740,420 1800,460 1860,420 1920,460 1980,420 2040,460" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,530 0,570 60,530 120,570 180,530 240,570 300,530 360,570 420,530 480,570 540,530 600,570 660,530 720,570 780,530 840,570 900,530 960,570 1020,530 1080,570 1140,530 1200,570 1260,530 1320,570 1380,530 1440,570 1500,530 1560,570 1620,530 1680,570 1740,530 1800,570 1860,530 1920,570 1980,530 2040,570" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,640 0,680 60,640 120,680 180,640 240,680 300,640 360,680 420,640 480,680 540,640 600,680 660,640 720,680 780,640 840,680 900,640 960,680 1020,640 1080,680 1140,640 1200,680 1260,640 1320,680 1380,640 1440,680 1500,640 1560,680 1620,640 1680,680 1740,640 1800,680 1860,640 1920,680 1980,640 2040,680" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,750 0,790 60,750 120,790 180,750 240,790 300,750 360,790 420,750 480,790 540,750 600,790 660,750 720,790 780,750 840,790 900,750 960,790 1020,750 1080,790 1140,750 1200,790 1260,750 1320,790 1380,750 1440,790 1500,750 1560,790 1620,750 1680,790 1740,750 1800,790 1860,750 1920,790 1980,750 2040,790" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,860 0,900 60,860 120,900 180,860 240,900 300,860 360,900 420,860 480,900 540,860 600,900 660,860 720,900 780,860 840,900 900,860 960,900 1020,860 1080,900 1140,860 1200,900 1260,860 1320,900 1380,860 1440,900 1500,860 1560,900 1620,860 1680,900 1740,860 1800,900 1860,860 1920,900 1980,860 2040,900" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,970 0,1010 60,970 120,1010 180,970 240,1010 300,970 360,1010 420,970 480,1010 540,970 600,1010 660,970 720,1010 780,970 840,1010 900,970 960,1010 1020,970 1080,1010 1140,970 1200,1010 1260,970 1320,1010 1380,970 1440,1010 1500,970 1560,1010 1620,970 1680,1010 1740,970 1800,1010 1860,970 1920,1010 1980,970 2040,1010" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polyline points="-60,1080 0,1120 60,1080 120,1120 180,1080 240,1120 300,1080 360,1120 420,1080 480,1120 540,1080 600,1120 660,1080 720,1120 780,1080 840,1120 900,1080 960,1120 1020,1080 1080,1120 1140,1080 1200,1120 1260,1080 1320,1120 1380,1080 1440,1120 1500,1080 1560,1120 1620,1080 1680,1120 1740,1080 1800,1120 1860,1080 1920,1120 1980,1080 2040,1120" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Thử ngay trên điện thoại</p>
+<h2>Quét mã, chọn vai, bấm là vào</h2>
+<div class="try">
+<div class="qrbox"><img class="qr" src="data:image/png;base64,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" alt="Mã QR mở link bản demo KPI OKR"></div>
+<div style="flex:1">
+<p class="small">Link bản demo</p>
+<p class="link"><a href="https://nguyenminhquyen161190-oss.github.io/demo-kpi-okr/">nguyenminhquyen161190-oss.github.io/demo-kpi-okr</a></p>
+<ol class="how">
+<li>Quét mã QR hoặc mở link trên điện thoại, máy tính</li>
+<li>Bấm một vai, ví dụ Cán bộ hoặc Trưởng Công an phường</li>
+<li>Muốn đổi vai: Menu, Đăng xuất, chọn vai khác</li>
+</ol>
+</div>
+</div>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>15</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="taikhoan">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Tài khoản demo theo vai</p>
+<h2>Mỗi vai một tài khoản, bấm tên vai là vào</h2>
+<table>
+<tr><th>Vai</th><th>Tên đăng nhập</th><th>Nên thử</th></tr>
+<tr><td class="role">Cán bộ</td><td class="acc">canbo</td><td>Đăng ký KPI từ thư viện, báo kết quả, tự chấm phẩm chất</td></tr>
+<tr><td class="role">Tổ phó</td><td class="acc">topho</td><td>Duyệt đăng ký, duyệt kết quả của cán bộ trong nhóm</td></tr>
+<tr><td class="role">Tổ trưởng</td><td class="acc">totruong</td><td>Đồng ý hoặc trả lại việc của cả tổ</td></tr>
+<tr><td class="role">Phó trưởng Công an phường</td><td class="acc">photruong</td><td>Duyệt kết quả của tổ trưởng</td></tr>
+<tr><td class="role">Trợ lý</td><td class="acc">troly</td><td>Xác nhận, đặt hạn, mở hạn, rà soát xếp loại</td></tr>
+<tr><td class="role">Trưởng Công an phường</td><td class="acc">truongphuong</td><td>Trang Phân tích, xác nhận cuối, chốt tháng</td></tr>
+</table>
+<p class="pw">Mật khẩu chung: <b>demo1234</b>. Trên trang demo chỉ cần bấm tên vai, không phải gõ.</p>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>16</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="phantang">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Mỗi cấp thấy gì</p>
+<h2>Cấp càng cao, phạm vi nhìn thấy càng rộng</h2>
+<div class="tiers">
+<div class="tier t1"><div class="r">Trưởng Công an phường</div><div><div class="s">Cả phường: mọi người, mọi việc, trang Phân tích</div><div class="a">Xác nhận cuối, chốt xếp loại, làm thay trợ lý khi vắng</div></div></div>
+<div class="tier t2"><div class="r">Trợ lý</div><div><div class="s">Cả phường</div><div class="a">Rà soát, đặt hạn, mở hạn, quản lý tài khoản và thư viện KPI</div></div></div>
+<div class="tier t3"><div class="r">Phó trưởng</div><div><div class="s">Các tổ mình phụ trách, gồm cả tổ trưởng</div><div class="a">Duyệt kết quả của tổ trưởng</div></div></div>
+<div class="tier t4"><div class="r">Tổ trưởng</div><div><div class="s">Mọi người trong tổ, gồm cả tổ phó</div><div class="a">Đồng ý hoặc trả lại việc của tổ</div></div></div>
+<div class="tier t5"><div class="r">Tổ phó</div><div><div class="s">Cán bộ trong nhóm mình</div><div class="a">Duyệt đăng ký, chọn mức hoàn thành, hệ số OKR</div></div></div>
+<div class="tier t6"><div class="r">Cán bộ</div><div><div class="s">Việc và điểm của mình, vị trí của mình trong tổ</div><div class="a">Không thấy điểm từng người khác</div></div></div>
+</div>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>17</span></div>
+
+</section>
+</div></div>
+<div class="sl"><div class="fr"><section id="chihuy">
+<svg class="deco" viewBox="0 0 1920 1080" aria-label="Họa tiết nền"><rect x="0" y="0" width="1920" height="8" fill="#1e46b8"/><polygon points="1555,0 1920,0 1920,365" fill="#f26a2e"/></svg>
+<p class="eyebrow">Dành cho chỉ huy</p>
+<h2>Nhìn toàn phường trên một trang</h2>
+<div class="list2">
+<div class="box"><h3>Trang Phân tích</h3><p>Lọc theo tổ, nhóm, chức vụ. Điểm tô màu xanh, vàng, đỏ. Ai cần chú ý hiện riêng.</p></div>
+<div class="box"><h3>Điểm lãnh đạo tổ</h3><p>Tổ phó, tổ trưởng: 70% việc của mình, 30% theo kết quả cán bộ mình phụ trách.</p></div>
+<div class="box"><h3>Chuyên đề</h3><p>Gắn KPI vào chuyên đề, xem tỷ lệ hoàn thành của từng chuyên đề.</p></div>
+<div class="box"><h3>Xuất Excel nội bộ</h3><p>Bảng tổng hợp, chi tiết từng việc, theo tổ, tiến độ duyệt. Ghi "Lưu hành nội bộ".</p></div>
+</div>
+<div class="foot"><span>Công an phường Đống Đa · Ứng dụng KPI · OKR</span><span>18</span></div>
+
+</section>
+</div></div>
+</div>
+<script>
+(function(){
+var sl=[].slice.call(document.querySelectorAll('.sl')),i=0,N=sl.length,b=document.body,deck=document.getElementById('deck');
+function fit(){
+  var show=b.classList.contains('show'),w,h;
+  if(show){var W=deck.clientWidth,H=deck.clientHeight,s=Math.min(W/1920,H/1080);w=1920*s;h=1080*s;}
+  else{w=Math.min(deck.clientWidth-24,1400);h=w*1080/1920;}
+  sl.forEach(function(e){e.style.width=w+'px';e.style.height=h+'px';e.firstChild.style.transform='scale('+(w/1920)+')';});
+}
+function go(k){i=Math.max(0,Math.min(N-1,k));sl.forEach(function(e,j){e.classList.toggle('on',j===i);});document.getElementById('cnt').textContent=(i+1)+' / '+N;}
+function setMode(show){b.classList.toggle('show',show);document.getElementById('mode').textContent=show?'Xem cuộn':'Trình chiếu';go(i);fit();if(!show)sl[i].scrollIntoView({block:'start'});}
+document.getElementById('mode').onclick=function(){setMode(!b.classList.contains('show'));};
+document.getElementById('prev').onclick=function(){go(i-1);};
+document.getElementById('next').onclick=function(){go(i+1);};
+document.addEventListener('keydown',function(e){if(!b.classList.contains('show'))return;if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){go(i+1);e.preventDefault();}if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){go(i-1);e.preventDefault();}if(e.key==='Escape')setMode(false);});
+deck.addEventListener('click',function(e){if(!b.classList.contains('show')||e.target.closest('a'))return;var r=deck.getBoundingClientRect();go(e.clientX-r.left<r.width/3?i-1:i+1);});
+var x0=null;deck.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+deck.addEventListener('touchend',function(e){if(x0===null||!b.classList.contains('show'))return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(d<0?i+1:i-1);x0=null;});
+window.addEventListener('resize',fit);
+setMode(window.innerWidth>=900&&window.innerWidth>window.innerHeight);
+if(document.fonts)document.fonts.ready.then(fit);
+})();
+</script>
+</body></html>
